@@ -1,0 +1,11 @@
+{
+  "labels": ["COVID-19", "control"],
+  "label_map": {
+    "control": "control",
+    "influenza": "control",
+    "COVID-19": "COVID-19",
+    "mild/moderate": "COVID-19",
+    "severe/critical": "COVID-19"
+  },
+  "exclude_labels": []
+}

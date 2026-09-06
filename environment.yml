@@ -1,0 +1,19 @@
+name: hit-sc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.20
+  - pip
+  - pip:
+      # Exact direct versions validated on the Linux GPU development
+      # environment. CUDA runtime packages are installed as torch dependencies;
+      # an NVIDIA driver compatible with CUDA 12.8 is required for GPU use.
+      - anndata==0.11.4
+      - decoupler==2.1.4
+      - h5py==3.16.0
+      - numpy==2.2.6
+      - pandas==2.3.3
+      - scikit-learn==1.7.2
+      - scipy==1.15.3
+      - torch==2.10.0
+      - torchvision==0.25.0

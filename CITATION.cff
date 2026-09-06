@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use HIT, please cite this software release and the associated manuscript."
+title: "HIT: An Interpretable Dual-Branch Framework for Sample-Level Phenotype Prediction from Single-Cell Transcriptomic Data"
+type: software
+version: "0.1.0"
+license: MIT
+authors:
+  - family-names: "Teng"
+    given-names: "Kaifeng"
+  - family-names: "Wang"
+    given-names: "Xiuying"

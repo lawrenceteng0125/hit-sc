@@ -1,0 +1,57 @@
+{
+  "profile_name": "within_dataset_primary_hybrid_20260723",
+  "status": "paper-result definition recovered from locked audit manifests and source launch scripts",
+  "scope": "Six within-dataset five-fold patient-grouped evaluations. This profile defines the primary HIT row; it does not include figure rendering or attribution replay.",
+  "datasets": ["Ren_2021", "Haniffa_2021", "Su_2020", "Perez_2022", "Stier_2026", "Lee_2020"],
+  "outer_folds": [0, 1, 2, 3, 4],
+  "prediction_unit": "held-out patient",
+  "primary_model": {
+    "name": "Hybrid HIT",
+    "fusion": "probability-level late fusion: p_final = alpha_cell * p_regulon_cell + (1 - alpha_cell) * p_raw_hvg_state",
+    "cell_branch": {
+      "input": "regulon",
+      "pseudobulk_stats": "mean",
+      "patient_mixup": {"alpha": 0.4, "probability": 0.5},
+      "late_fusion": true,
+      "late_fusion_alpha": 1.0,
+      "crop_size": 192,
+      "train_crops": 16,
+      "test_crops": 32,
+      "sampling": "hybrid",
+      "hybrid_stratified_fraction": 0.33,
+      "embedding_dim": 128,
+      "hidden_dim": 256,
+      "attention_heads": 8,
+      "pooling": "mean",
+      "cell_mixup": {"alpha": 0.4, "probability": 0.5, "pairing": "same_label"},
+      "celltype_token_dim": 0,
+      "composition_hidden_dim": 0,
+      "label_smoothing": 0.0,
+      "view_consistency": {"selection": "manual", "weight": 0.1, "keep_probability": 0.8}
+    },
+    "state_branch": {
+      "input": "Raw-HVG512 expression",
+      "raw_hvg_normalization": "source_zscore",
+      "raw_hvg_top_genes": 512,
+      "gene_state_branch": "shared_prototype",
+      "shared_prototype": {"k": 24, "top_features": 160, "pca_dim": 16, "token_mode": "prototype_only"},
+      "state_features": {"mode": "pc1_dualstats_topmean", "top_genes": 64, "high_quantile": 0.7, "source": "expr"},
+      "embedding_dim": 128,
+      "hidden_dim": 256,
+      "token_self_attention_heads": 2,
+      "view_consistency": {"selection": "manual", "weight": 0.0, "keep_probability": 1.0}
+    }
+  },
+  "training": {"epochs": 35, "batch_size": 32, "patience": 8, "early_stop_metric": "balanced_acc", "seed": 42, "fold_seed_policy": "deterministic fold offsets"},
+  "fusion_selection": {
+    "design": "For outer fold k, select alpha using only the other four outer-fold predictions; never use fold-k labels.",
+    "alpha_convention": "alpha_cell is the regulon-cell-branch probability weight throughout: p_final = alpha_cell * p_regulon_cell + (1 - alpha_cell) * p_raw_hvg_state.",
+    "metric": "composite geometric mean of AUROC, balanced accuracy, and macro-F1",
+    "grid": {"min": 0.0, "max": 1.0, "step": 0.01},
+    "stabilized_rule": {"name": "state_aggressive_ps080_pt080", "epsilon": 0.01, "branch_delta": 0.005, "prior_alpha_cell_if_cell_stronger": 0.9, "prior_alpha_cell_if_state_stronger": 0.2, "prior_alpha_cell_if_tied": 0.2},
+    "tie_break": ["within epsilon of the best inner score", "closest to the declared prior", "higher score", "larger alpha_cell"]
+  },
+  "metrics": ["AUROC", "balanced accuracy", "macro-F1", "composite"],
+  "celltype_columns": {"Ren_2021": "celltype", "Haniffa_2021": "full_clustering", "Su_2020": "celltype_coarse_harmonized_v1", "Perez_2022": "author_cell_type", "Stier_2026": "celltype_fine", "Lee_2020": "__constant_unknown_celltype__"},
+  "reproduction_note": "Exact historical values additionally depend on the archived input versions, fold assignments, software environment, and frozen branch prediction files. Do not claim a bitwise rerun from this profile alone."
+}

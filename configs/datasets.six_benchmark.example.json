@@ -1,0 +1,22 @@
+{
+  "datasets": {
+    "Ren_2021": {
+      "path": "data/Ren_2021_pipeline_processed.h5ad", "instance_col": "sampleID", "split_group_col": "donor_id", "label_col": "CoVID-19 severity", "fold_col": "fold_id", "celltype_col": "celltype"
+    },
+    "Haniffa_2021": {
+      "path": "data/Haniffa_2021_pipeline_processed.h5ad", "instance_col": "sampleID", "split_group_col": "donor_id", "label_col": "CoVID-19 severity", "fold_col": "fold_id", "celltype_col": "full_clustering"
+    },
+    "Su_2020": {
+      "path": "data/Su_2020_pipeline_processed.h5ad", "instance_col": "sampleID", "split_group_col": "donor_id", "label_col": "CoVID-19 severity", "fold_col": "fold_id", "celltype_col": "celltype_coarse_harmonized_v1"
+    },
+    "Perez_2022": {
+      "path": "data/Perez_2022_pipeline_processed.h5ad", "instance_col": "sample_uuid", "split_group_col": "donor_id", "label_col": "disease", "fold_col": "fold_id", "celltype_col": "author_cell_type"
+    },
+    "Stier_2026": {
+      "path": "data/Stier_2026_pipeline_processed.h5ad", "instance_col": "SCARAB_ID", "split_group_col": "SCARAB_ID", "label_col": "Group", "fold_col": "fold_id", "celltype_col": "celltype_fine"
+    },
+    "Lee_2020": {
+      "path": "data/Lee_2020_pipeline_processed.h5ad", "instance_col": "sampleID", "split_group_col": "donor_id", "label_col": "CoVID-19 severity", "fold_col": "fold_id", "celltype_col": "__constant_unknown_celltype__"
+    }
+  }
+}

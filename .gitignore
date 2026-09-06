@@ -1,0 +1,62 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+.DS_Store
+.env
+requirements/lock.*.txt
+
+# Files retained locally but outside the compact public paper-core release.
+/CITATION.cff.template
+/requirements/
+/examples/
+/tests/
+/.github/
+
+# Data, checkpoints, and generated analyses are intentionally not versioned.
+/data/
+/outputs/
+/runs/
+/logs/
+/checkpoints/
+*.h5ad
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.csv
+*.csv.gz
+*.png
+*.pdf
+
+# Keep portable templates but never commit local paths.
+/configs/*.local.json
+
+# The public paper-core release contains only the four configuration files
+# required for the two reported primary evaluation protocols.  Development,
+# toy, and superseded profile records remain local.
+/configs/datasets.example.json
+/configs/toy.example.json
+/configs/paper/*.json
+!/configs/paper/within_dataset_primary_profile.json
+!/configs/paper/covid3_loco_rank_bacc_final_candidate_profile.json
+/configs/paper/README.md
+/configs/paper/experiment_matrix.template.tsv
+
+# Keep only the public reproduction workflow and model card.
+/docs/*.md
+!/docs/PAPER_REPRODUCTION.md
+!/docs/MODEL_CARD.md
+
+# Keep only the two primary-protocol launchers, LOCO-manifest construction,
+# and probability-fusion utility.
+/scripts/*
+!/scripts/data/
+!/scripts/reproducibility/
+!/scripts/run_paper_within_dataset_primary.sh
+!/scripts/run_paper_covid3_loco_primary.sh
+/scripts/data/*
+!/scripts/data/build_loco_manifests.py
+/scripts/reproducibility/*
+!/scripts/reproducibility/fuse_paper_profiles.py

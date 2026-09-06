@@ -1,0 +1,17 @@
+{
+  "profile_name": "covid3_loco_rank_bacc_final_candidate_20260807",
+  "base_profile": "covid3_loco_primary_profile.json",
+  "status": "Canonical source-only calibration profile reported for the manuscript's COVID3 external-cohort result. Fresh reruns must independently re-estimate all source-only choices.",
+  "scope": "COVID3 binary leave-one-cohort-out evaluation using the same frozen branch outputs and alpha_cell convention as the primary profile.",
+  "calibration_override": {
+    "alpha_selection": "Unchanged: source-only composite-based alpha_cell selection.",
+    "alpha_convention": "alpha_cell is the regulon-cell-branch probability weight throughout alpha selection, source-only policy selection, and held-out-cohort fusion.",
+    "allowed_information": "Only the two source cohorts in the current outer training split; no held-out cohort labels, prevalence, or predictions.",
+    "normalizations": ["rank"],
+    "thresholds": ["source_prevalence", "source_prevalence_median", "source_balanced", "source_composite"],
+    "policy_selection": "bidirectional source-only validation; maximize worst-source balanced accuracy, then declared candidate order",
+    "policy_selection_metric": "balanced_acc",
+    "rationale": "Rank normalization avoids raw score-scale transfer, and policy selection directly targets the balanced-accuracy operating point."
+  },
+  "invocation": "python scripts/reproducibility/fuse_paper_profiles.py loco --profile-label covid3_loco_rank_bacc_final_candidate --loco-normalizations rank --loco-policy-selection-metric balanced_acc ..."
+}
