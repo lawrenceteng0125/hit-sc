@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "hit-sc"
 version = "0.1.0"
-description = "Hierarchical interpretable patient classification from single-cell RNA-seq"
+description = "Sample-level phenotype prediction from single-cell transcriptomic data"
 authors = [
   {name = "Kaifeng Teng"},
   {name = "Ann Kwan"},

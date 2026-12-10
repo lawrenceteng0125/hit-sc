@@ -1,9 +1,9 @@
-# HIT: Hierarchical Interpretable Transformer for scRNA-seq patient prediction
+# HIT: An Interpretable Dual-Branch Framework for Sample-Level Phenotype Prediction from Single-Cell Transcriptomic Data
 
-This repository is the code-only paper implementation of HIT. It trains a
-patient-level classifier from preprocessed single-cell RNA-seq data using a
-state branch and a cell-level regulon branch, with probability-level late
-fusion.
+HIT stands for Hierarchical, Interpretable, and Trustworthy. This repository is
+the code-only paper implementation of HIT. It predicts sample-level phenotypes
+from preprocessed single-cell RNA-seq data by combining a regulon-cell branch
+with a gene-state branch through probability-level fusion.
 
 No source data, participant metadata, checkpoints, locked predictions, figure
 panels, or manuscript outputs are included. Configure local data paths only in

@@ -2,7 +2,7 @@
 
 ## Intended use
 
-HIT is a research implementation for patient-level phenotype prediction from
+HIT is a research implementation for sample-level phenotype prediction from
 preprocessed scRNA-seq cohorts. It is intended for retrospective method
 evaluation and hypothesis generation, including held-out model-sensitivity
 analysis of cells, cell populations, regulons, and HVG features.
@@ -16,7 +16,7 @@ perturbations nor causal effect estimates.
 ## Inputs and outputs
 
 Inputs are preprocessed AnnData files with patient/sample, grouped split,
-phenotype, fold, and cell-population metadata. The model outputs patient-level
+phenotype, fold, and cell-population metadata. The model outputs sample-level
 phenotype probabilities and fold-level prediction/metric files. See
 `docs/PAPER_REPRODUCTION.md` for the input contract and experiment workflow.
 
